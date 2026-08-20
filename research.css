@@ -1,0 +1,323 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Home Button */
+.home-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #002f2f;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background: #005f5f;
+}
+
+/* Container */
+.container {
+    width: 420px;
+    margin: 120px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Main Title */
+.container h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+/* Sub Text */
+.container p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* Input Group */
+.form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+label {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #1f4037;
+    outline: none;
+    box-shadow: 0 0 6px rgba(31, 64, 55, 0.3);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: linear-gradient(45deg, #1f4037, #4ca1af);
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(45deg, #4ca1af, #1f4037);
+}
+
+/* Loading Screen */
+#loadingScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 999;
+    color: white;
+}
+
+/* Loader */
+.loader {
+    border: 6px solid #ddd;
+    border-top: 6px solid #4ca1af;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#loadingScreen p {
+    font-size: 18px;
+}
+/* Theme Toggle Button */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    background: #ffffff;
+    color: #333;
+    z-index: 1000;
+}
+
+/* Dark Theme */
+body.dark-mode {
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+}
+
+body.dark-mode .container,
+body.dark-mode .result-card {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+/* Light Theme */
+body.light-mode {
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+    color: black;
+}
+
+body.light-mode .container,
+body.light-mode .result-card {
+    background: white;
+    color: black;
+}
+
+/* Buttons theme */
+body.dark-mode button,
+body.dark-mode .btn {
+    background: #00c9a7;
+    color: black;
+}
+
+body.light-mode button,
+body.light-mode .btn {
+    background: #2563eb;
+    color: white;
+}
+/* ================= THEME BUTTON FIX ================= */
+
+/* Override global button rule */
+.theme-toggle {
+    width: auto !important;      /* prevent full width */
+    min-width: unset !important;
+    max-width: unset !important;
+    padding: 8px 14px !important;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    background: #ffffff !important;
+    color: #333 !important;
+    z-index: 9999;
+}
+
+/* Make sure only main buttons are full width */
+button:not(.theme-toggle) {
+    width: 100%;
+}
+/* ===== AI Thinking Loader ===== */
+
+#loadingScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+}
+
+.ai-thinking-box {
+  text-align: center;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 30px 40px;
+  border-radius: 18px;
+  box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+  color: white;
+  max-width: 320px;
+}
+
+.ai-spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #333;
+  border-top: 6px solid #6366f1;
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+  margin: auto;
+}
+
+.ai-dots span {
+  display: inline-block;
+  margin: 2px;
+  height: 8px;
+  width: 8px;
+  background: #6366f1;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+
+.ai-dots span:nth-child(1) { animation-delay: 0s; }
+.ai-dots span:nth-child(2) { animation-delay: .2s; }
+.ai-dots span:nth-child(3) { animation-delay: .4s; }
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+
+@keyframes blink {
+  0% { opacity: 0.2;}
+  20% { opacity: 1;}
+  100% { opacity: 0.2;}
+}
+/* ===== Language Dropdown Professional UI ===== */
+
+.language-group {
+  margin-top: 15px;
+}
+
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select select {
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  background-color: #1e293b;
+  color: #fff;
+  font-size: 15px;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.custom-select select:hover {
+  border-color: #00ffc8;
+}
+
+.custom-select select:focus {
+  border-color: #00ffc8;
+  box-shadow: 0 0 0 2px rgba(0, 255, 200, 0.2);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #00ffc8;
+  pointer-events: none;
+}
+
+/* Light mode support */
+body.light-mode .custom-select select {
+  background-color: #f1f5f9;
+  color: #000;
+  border: 1px solid #ccc;
+}
+
+body.light-mode .select-arrow {
+  color: #0f172a;
+}
+
+

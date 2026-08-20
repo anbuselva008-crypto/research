@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 40px 30px;
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.benefits {
+    list-style: none;
+    margin-bottom: 30px;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.benefits li {
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+button {
+    padding: 15px 35px;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #fff;
+    color: #2575fc;
+    font-weight: bold;
+    border: none;
+}
+
+.landing-image {
+    max-width: 100%;
+    margin: 20px 0 30px;
+    border-radius: 12px;
+}
+/* Theme Toggle Button */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    background: #ffffff;
+    color: #333;
+    z-index: 1000;
+}
+
+/* Dark Theme */
+body.dark-mode {
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+}
+
+body.dark-mode .container,
+body.dark-mode .result-card {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+/* Light Theme */
+body.light-mode {
+    background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+    color: black;
+}
+
+body.light-mode .container,
+body.light-mode .result-card {
+    background: white;
+    color: black;
+}
+
+/* Buttons theme */
+body.dark-mode button,
+body.dark-mode .btn {
+    background: #00c9a7;
+    color: black;
+}
+
+body.light-mode button,
+body.light-mode .btn {
+    background: #2563eb;
+    color: white;
+}
+
+

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Research Agent</title>
+
+    <link rel="icon" href="image/chatgpt.png">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!-- ✅ Theme Button -->
+<button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+
+<div class="container landing">
+    <h1>AI Research Agent</h1>
+
+    <img src="image/analyst.png" alt="AI Research" class="landing-image">
+
+    <p class="description">
+        Welcome to the AI Research Agent! This tool helps you research any topic and generate AI summaries.
+    </p>
+
+    <h2>Benefits:</h2>
+    <ul class="benefits">
+        <li>Save hours of manual research</li>
+        <li>Get concise, accurate summaries</li>
+        <li>Generate presentations in one click</li>
+        <li>Boost productivity and learning efficiency</li>
+    </ul>
+
+    <button onclick="goToResearchPage()">Start Research</button>
+</div>
+
+<script>
+function goToResearchPage() {
+    window.location.href = "research.html";
+}
+</script>
+
+<!-- ✅ Theme Logic -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const toggleBtn = document.getElementById("themeToggle");
+
+    let theme = localStorage.getItem("theme");
+
+    if (!theme) {
+        theme = "dark";
+        localStorage.setItem("theme", "dark");
+    }
+
+    applyTheme(theme);
+
+    toggleBtn.addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", theme);
+        applyTheme(theme);
+    });
+
+    function applyTheme(mode) {
+        if (mode === "dark") {
+            document.body.classList.add("dark-mode");
+            document.body.classList.remove("light-mode");
+            toggleBtn.innerText = "☀️ Light Mode";
+        } else {
+            document.body.classList.add("light-mode");
+            document.body.classList.remove("dark-mode");
+            toggleBtn.innerText = "🌙 Dark Mode";
+        }
+    }
+});
+</script>
+
+</body>
+</html>

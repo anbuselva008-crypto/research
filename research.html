@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Analyst</title>
+    <link rel="icon" href="image/chatgpt.png">
+    <link rel="stylesheet" href="research.css">
+</head>
+
+<body>
+
+<button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+<a href="index.html" class="home-btn">Home</a>
+
+<div class="container">
+    <h1>🤖 AI Research Analyst</h1>
+    <p>Enter your topic & email. Our AI will analyze and generate your summary.</p>
+
+    <div class="form-group">
+        <label>Topic</label>
+        <input type="text" id="topic" placeholder="e.g. Future of Quantum Computing">
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="you@example.com">
+    </div>
+
+    <div class="form-group">
+        <label>Format</label>
+        <input type="text" id="format" placeholder="Bullet / Paragraph / Detailed">
+    </div>
+
+    <div class="form-group language-group">
+      <label>Select Language</label>
+
+      <div class="custom-select">
+        <select id="language">
+          <option value="en">🇺🇸 English</option>
+          <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+          <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+          <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+          <option value="kn">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+        </select>
+        <div class="select-arrow">⌄</div>
+      </div>
+    </div>
+
+    <button id="submitBtn">🚀 Generate Summary</button>
+</div>
+
+<!-- 🤖 AI THINKING SCREEN -->
+<div id="loadingScreen">
+  <div class="ai-thinking-box">
+    <div class="ai-spinner"></div>
+    <h2>🤖 AI is Thinking...</h2>
+    <p>Analyzing your topic and building summary...</p>
+    <div class="ai-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+
+<script>
+const webhookURL = "https://anbuanuu.app.n8n.cloud/webhook/a086a069-6726-4b62-89e1-5aacd24947ad";
+
+const loadingScreen = document.getElementById("loadingScreen");
+const submitBtn = document.getElementById("submitBtn");
+
+submitBtn.onclick = async () => {
+
+  const topic = document.getElementById("topic").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const format = document.getElementById("format").value.trim();
+  const language = document.getElementById("language").value;
+
+  if (!topic || !email || !format) {
+    alert("Please enter topic, email, and format!");
+    return;
+  }
+
+  loadingScreen.style.display = "flex";
+  submitBtn.disabled = true;
+  submitBtn.innerText = "Processing...";
+
+  try {
+    const res = await fetch(webhookURL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic, email, format, language })
+    });
+
+    const data = await res.json();
+    console.log("FULL N8N RESPONSE:", data);
+
+    // ✅ Correct summary handling
+    let summaryText = "";
+
+    if (Array.isArray(data) && data.length > 0) {
+      summaryText = data[0].summary;
+    } else if (data.summary) {
+      summaryText = data.summary;
+    }
+
+    // Fallback protection
+    if (!summaryText || summaryText === "null") {
+      summaryText = "No summary received";
+    }
+
+    // ✅ Store values correctly
+    localStorage.setItem("summary", summaryText);
+    localStorage.setItem("topic", topic);
+    localStorage.setItem("format", format);
+    localStorage.setItem("email", email);
+    localStorage.setItem("language", language);
+
+    // Redirect
+    window.location.href = "result.html";
+
+  } catch (err) {
+    console.error("Fetch error:", err);
+    alert("Something went wrong!");
+    loadingScreen.style.display = "none";
+    submitBtn.disabled = false;
+    submitBtn.innerText = "🚀 Generate Summary";
+  }
+};
+</script>
+
+
+<script src="./response.js"></script>
+
+</body>
+</html>

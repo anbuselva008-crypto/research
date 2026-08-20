@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Summary Result</title>
+  <link rel="stylesheet" href="result.css">
+</head>
+<body>
+
+<!-- ✅ Top Header Bar -->
+<div class="top-bar">
+  ⚡ AI Research Assistant
+</div>
+
+<!-- ✅ Theme Toggle Button -->
+<button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+
+<!-- ✅ Main Container -->
+<div class="result-container">
+  <div class="result-card">
+
+    <h1>AI Research Summary</h1>
+    <h3 id="topic"></h3>
+    <p id="languageDisplay"></p>
+
+    <p id="status-text">📄 Summary generated successfully</p>
+
+    <!-- ✅ Summary Box -->
+    <div class="summary-box pdf-content" id="pdfContent">
+
+
+      <h2>Your AI Summary</h2>
+      <div id="summary-text">Loading summary...</div>
+
+      <div class="btn-group">
+        <button id="copyBtn" class="copy-btn">
+          📋 <span id="copyText">Copy Summary</span>
+        </button>
+
+        <button id="downloadPdfBtn" class="pdf-btn">
+          ⬇ Download PDF
+        </button>
+      </div>
+
+    </div>
+
+    <a href="research.html" class="btn">Submit new topic</a>
+
+  </div>
+</div>
+
+<!-- ✅ SUMMARY DISPLAY SCRIPT -->
+<script>
+const topic = localStorage.getItem("topic");
+const rawSummary = localStorage.getItem("summary");
+const language = localStorage.getItem("language");
+
+console.log("Summary from localStorage:", rawSummary);
+
+// Show topic
+document.getElementById("topic").innerText = "Topic: " + (topic || "Unknown");
+
+// Show language
+document.getElementById("languageDisplay").innerText =
+  "Language: " + getLanguageName(language);
+
+function getLanguageName(code) {
+  const map = {
+    en: "English",
+    ta: "Tamil",
+    hi: "Hindi",
+    te: "Telugu",
+    kn: "Kannada"
+  };
+  return map[code] || "English";
+}
+
+// Summary render
+if (!rawSummary || rawSummary === "undefined" || rawSummary === "null") {
+  document.getElementById("summary-text").innerHTML =
+    "⚠ No summary received. Please generate again.";
+} else {
+  document.getElementById("summary-text").innerText = rawSummary;
+}
+</script>
+
+<!-- ✅ HTML TO PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+
+  const element = document.getElementById("pdfContent");
+
+  // Switch page into PDF mode
+  document.body.classList.add("pdf-mode");
+
+  const opt = {
+    margin: 10,
+    filename: "AI_Summary.pdf",
+    image: { type: "jpeg", quality: 1 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true
+    },
+    jsPDF: {
+      unit: "mm",
+      format: "a4",
+      orientation: "portrait"
+    },
+    pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+  };
+
+  html2pdf()
+    .set(opt)
+    .from(element)
+    .save()
+    .then(() => {
+      document.body.classList.remove("pdf-mode");
+    });
+});
+</script>
+
+
+<!-- ✅ COPY BUTTON -->
+<script>
+document.getElementById("copyBtn").addEventListener("click", () => {
+  const summaryText = document.getElementById("summary-text").innerText;
+  const copyLabel = document.getElementById("copyText");
+
+  navigator.clipboard.writeText(summaryText).then(() => {
+    copyLabel.innerText = "Copied ✅";
+    setTimeout(() => {
+      copyLabel.innerText = "Copy Summary";
+    }, 2000);
+  });
+});
+</script>
+
+<!-- ✅ THEME SCRIPT -->
+<script src="./response.js"></script>
+
+</body>
+</html>
